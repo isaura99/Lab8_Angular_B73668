@@ -1,0 +1,44 @@
+.app__header {
+  padding: 1rem 2rem;
+  background: #1f2937;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+.app__header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.app__nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.app__nav-link {
+  color: #d1d5db;
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.app__nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.app__nav-link--activo {
+  background: #ffffff;
+  color: #1f2937;
+}
+
+.app__main {
+  min-height: calc(100vh - 4rem);
+  background: #f9fafb;
+}

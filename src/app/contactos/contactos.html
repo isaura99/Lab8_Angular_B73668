@@ -1,0 +1,44 @@
+<section class="contactos">
+  <header class="contactos__cabecera">
+    <h2>Listado de contactos</h2>
+    <p class="contactos__subtitulo">Datos consumidos desde Lab8 B73668 API</p>
+  </header>
+
+  @switch (estado()) {
+    @case ('cargando') {
+      <p class="contactos__mensaje contactos__mensaje--info">Cargando contactos...</p>
+    }
+    @case ('error') {
+      <div class="contactos__mensaje contactos__mensaje--error">
+        <p>{{ mensajeError() }}</p>
+        <button type="button" class="contactos__boton" (click)="reintentar()">Reintentar</button>
+      </div>
+    }
+    @case ('listo') {
+      <table class="contactos__tabla">
+        <thead>
+          <tr>
+            <th class="contactos__col-id">Id</th>
+            <th>Nombre</th>
+            <th>Contacto</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (contacto of contactos(); track contacto.id) {
+            <tr>
+              <td class="contactos__col-id">{{ contacto.id }}</td>
+              <td>{{ contacto.nombre }}</td>
+              <td>{{ contacto.contactoInfo }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="3" class="contactos__mensaje contactos__mensaje--info">
+                No hay contactos registrados.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  }
+</section>
